@@ -735,6 +735,34 @@
   
 
     
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Topics">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -919,8 +947,8 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The default stylesheet is inserted as the first child of <code>&lt;head&gt;</code>. Any CSS your page loads later wins without <code>!important</code>.</p>
 </div>
+<p>The default stylesheet is inserted as the first child of <code>&lt;head&gt;</code>. Any CSS your page loads later wins without <code>!important</code>.</p>
 <h2 id="level-1-css-variables">Level 1: CSS variables<a aria-label="Permanent link" class="headerlink" href="#level-1-css-variables" title="Permanent link">&para;</a></h2>
 <p>For a quick reskin, override the variables on <code>.hrefc-popup</code>.</p>
 <table>
@@ -1074,8 +1102,8 @@
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>To ship your own stylesheet instead of the injected one, set <code>popup: { injectStyles: false }</code>, then start from the standalone file: <code>import 'vexy-hrefc/css'</code>, or copy <code>dist/hrefc.css</code>. The standalone file is built with the default prefix <code>hrefc</code>.</p>
 </div>
+<p>To ship your own stylesheet instead of the injected one, set <code>popup: { injectStyles: false }</code>, then start from the standalone file: <code>import 'vexy-hrefc/css'</code>, or copy <code>dist/hrefc.css</code>. The standalone file is built with the default prefix <code>hrefc</code>.</p>
 <h2 id="level-3-render">Level 3: render()<a aria-label="Permanent link" class="headerlink" href="#level-3-render" title="Permanent link">&para;</a></h2>
 <p>When the structure itself must change, pass a <code>render</code> function. Its result replaces the default contents of <code>.hrefc-card</code>. The popup wrapper, the arrow and positioning still apply.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">hrefc</span><span class="p">({</span>
@@ -1089,8 +1117,8 @@
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>A returned string is set as <code>innerHTML</code>. Escape anything you do not control. There is a worked example in <a href="../demos/05-custom-render.html">demo 05</a>.</p>
 </div>
+<p>A returned string is set as <code>innerHTML</code>. Escape anything you do not control. There is a worked example in <a href="../demos/05-custom-render.html">demo 05</a>.</p>
 <h2 id="dark-mode">Dark mode<a aria-label="Permanent link" class="headerlink" href="#dark-mode" title="Permanent link">&para;</a></h2>
 <p>By default the card follows the system setting through <code>@media (prefers-color-scheme: dark)</code>. No configuration is needed.</p>
 <p>To pin a palette, set <code>popup.theme</code>. It writes a <code>data-theme</code> attribute on <code>.hrefc-popup</code>:</p>
@@ -1123,6 +1151,17 @@
 
 
 
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+  </nav>
 
 
 

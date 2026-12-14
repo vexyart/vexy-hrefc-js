@@ -16,6 +16,8 @@
         <link rel="prev" href="../examples/">
       
       
+        <link rel="next" href="../topics/">
+      
       
         
       
@@ -716,6 +718,34 @@
   
 
     
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Topics">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -888,17 +918,15 @@
 </table>
 <h2 id="build-the-library">Build the library<a aria-label="Permanent link" class="headerlink" href="#build-the-library" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Install the development dependencies (<code>esbuild</code>, <code>linkedom</code>):</p>
+<li>Install the development dependencies (<code>esbuild</code>, <code>linkedom</code>):</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>npm<span class="w"> </span>install
 </code></pre></div>
-</li>
-<li>
-<p>Run the build:</p>
+<ol>
+<li>Run the build:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>npm<span class="w"> </span>run<span class="w"> </span>build
 </code></pre></div>
-</li>
-</ol>
 <p><code>scripts/build.mjs</code> bundles <code>src/index.js</code> with esbuild, targeting ES2019, into:</p>
 <ul>
 <li><code>dist/hrefc.esm.js</code>: ES module.</li>
@@ -916,24 +944,22 @@
 <h2 id="build-the-documentation">Build the documentation<a aria-label="Permanent link" class="headerlink" href="#build-the-documentation" title="Permanent link">&para;</a></h2>
 <p>ProperDocs builds the site from <code>src_docs/md/</code> into <code>docs/</code> using fly-january 0.4.0 or later (remote theme assets). The site configuration sets <code>extra.fly.chrome</code> to <code>none</code>.</p>
 <ol>
-<li>
-<p>Build once, in strict mode:</p>
+<li>Build once, in strict mode:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./build.sh<span class="w"> </span>docs
 </code></pre></div>
 <p>or, equivalently, <code>src_docs/build.sh</code>.</p>
-</li>
-<li>
-<p>Or preview with live reload on <code>http://127.0.0.1:8000</code>:</p>
+<ol>
+<li>Or preview with live reload on <code>http://127.0.0.1:8000</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>src_docs/build.sh<span class="w"> </span>serve
 </code></pre></div>
-</li>
-</ol>
 <p>The build replaces the contents of <code>docs/</code> and adds <code>docs/.nojekyll</code>. Files in <code>src_docs/md/demos/</code> and <code>src_docs/md/assets/</code> are copied to the site unchanged.</p>
 <p>On every push to <code>main</code> that changes <code>src_docs/</code>, the <code>Docs</code> GitHub workflow runs <code>src_docs/build.sh</code> and commits the rebuilt <code>docs/</code> folder.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Run <code>npm run build</code> before building the docs when the library has changed, so the demos pick up the new bundle in <code>src_docs/md/assets/</code>.</p>
 </div>
+<p>Run <code>npm run build</code> before building the docs when the library has changed, so the demos pick up the new bundle in <code>src_docs/md/assets/</code>.</p>
 <h2 id="release-to-npm">Release to npm<a aria-label="Permanent link" class="headerlink" href="#release-to-npm" title="Permanent link">&para;</a></h2>
 <p><code>./publish.sh</code> performs the whole release:</p>
 <ol>
@@ -957,6 +983,17 @@
 
 
 
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+  </nav>
 
 
 
@@ -1010,6 +1047,15 @@
             </div>
           </a>
         
+        
+          <a href="../topics/" class="md-footer__link md-footer__link--next" aria-label="Next: Topics">
+            <div class="md-footer__title">
+              <div class="md-ellipsis">Topics</div>
+            </div>
+            <div class="md-footer__button md-icon fly-arrow fly-arrow--forward" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
         
       </nav>
     

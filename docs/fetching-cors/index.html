@@ -730,6 +730,34 @@
   
 
     
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Topics">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -870,11 +898,9 @@
 <h2 id="which-route-a-link-takes">Which route a link takes<a aria-label="Permanent link" class="headerlink" href="#which-route-a-link-takes" title="Permanent link">&para;</a></h2>
 <p>For each link, the fetcher builds an ordered list of attempts:</p>
 <ol>
-<li><strong>Native <code>fetch</code></strong>, included only when:<ul>
+<li><strong>Native <code>fetch</code></strong>, included only when:</li>
 <li>the link is same-origin and <code>fetch.sameOriginDirect</code> is <code>true</code> (default), or</li>
 <li>the link is cross-origin and <code>fetch.crossOriginStrategy</code> is <code>'native-first'</code>.</li>
-</ul>
-</li>
 <li><strong>Each proxy in <code>fetch.proxies</code></strong>, in order.</li>
 </ol>
 <p>The attempts run one after another. The first one that returns HTML wins. Each attempt gets its own <code>fetch.timeout</code> (6500 ms by default); when it expires, the request is aborted through its <code>AbortSignal</code> and the next attempt starts. If every attempt fails, the preview stays hidden and <code>onError</code> is called.</p>
@@ -955,8 +981,8 @@
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>The built-in proxies are free public services. They can rate-limit, go offline or change behaviour without notice. Keep a fallback in the chain, or put your own reader first.</p>
 </div>
+<p>The built-in proxies are free public services. They can rate-limit, go offline or change behaviour without notice. Keep a fallback in the chain, or put your own reader first.</p>
 <iframe src="../demos/06-proxies.html" style="width:100%;height:460px;border:1px solid #e4e4e8;border-radius:10px;margin:12px 0;" title="Proxies demo"></iframe>
 
 
@@ -965,6 +991,17 @@
 
 
 
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+  </nav>
 
 
 
