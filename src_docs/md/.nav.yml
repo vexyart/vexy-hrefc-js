@@ -1,0 +1,14 @@
+# this_file: src_docs/md/.nav.yml
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Configuration: configuration.md
+  - Styling: styling.md
+  - Fetching and CORS: fetching-cors.md
+  - Thumbnails: thumbnails.md
+  - How it works: how-it-works.md
+  - API reference: api-reference.md
+  - Recipes: recipes.md
+  - Examples: examples.md
+  - Development: development.md
+  - Topics: topics.md

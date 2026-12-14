@@ -19,9 +19,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The "Fetch Help local code" block, using [Tippy.js](https://atomiks.github.io/tippyjs/) + Popper for the tooltip UI:
 
 1. On `onShow`, fetch the link's `href`, parse the HTML with `DOMParser`.
-2. Extract `og:title` (trimmed at the first `|`) → fall back to `<title>`; extract `og:description`.
-3. Render an escaped HTML tooltip; cache results in a `Map`; dedupe in-flight requests via a `pending` `Map`.
-4. On fetch failure, fall back to a hardcoded `fallbackMocks` lookup.
+1. Extract `og:title` (trimmed at the first `|`) → fall back to `<title>`; extract `og:description`.
+1. Render an escaped HTML tooltip; cache results in a `Map`; dedupe in-flight requests via a `pending` `Map`.
+1. On fetch failure, fall back to a hardcoded `fallbackMocks` lookup.
 
 When evolving this into the library, honor these requirements from `IDEA.md`:
 

@@ -22,32 +22,32 @@ div.hrefc-popup          positioning, fade, theme variables
 
 The popup also carries state attributes you can target:
 
-| Attribute | Values | Meaning |
-|---|---|---|
-| `data-show` | `"1"` or absent | Present while the card is visible. |
-| `data-placement` | `"top"`, `"bottom"` | Which side of the link the card is on. |
-| `data-theme` | `"light"`, `"dark"` or absent | Set when `popup.theme` is not `'auto'`. |
+| Attribute        | Values                        | Meaning                                 |
+| ---------------- | ----------------------------- | --------------------------------------- |
+| `data-show`      | `"1"` or absent               | Present while the card is visible.      |
+| `data-placement` | `"top"`, `"bottom"`           | Which side of the link the card is on.  |
+| `data-theme`     | `"light"`, `"dark"` or absent | Set when `popup.theme` is not `'auto'`. |
 
 !!! note
-    The default stylesheet is inserted as the first child of `<head>`. Any CSS your page loads later wins without `!important`.
+The default stylesheet is inserted as the first child of `<head>`. Any CSS your page loads later wins without `!important`.
 
 ## Level 1: CSS variables
 
 For a quick reskin, override the variables on `.hrefc-popup`.
 
-| Variable | Default (light) | Controls |
-|---|---|---|
-| `--hrefc-fg` | `#1a1a1a` | Text colour |
-| `--hrefc-bg` | `#fff` | Card and arrow background |
-| `--hrefc-border` | `rgba(0,0,0,.12)` | Border colour |
-| `--hrefc-radius` | `12px` | Corner radius |
-| `--hrefc-shadow` | `0 8px 30px rgba(0,0,0,.16)` | Drop shadow |
-| `--hrefc-desc` | `rgba(0,0,0,.66)` | Description colour |
-| `--hrefc-thumb-bg` | `rgba(0,0,0,.04)` | Thumbnail placeholder background |
-| `--hrefc-pad` | `12px 14px` (fallback) | Inner padding |
-| `--hrefc-size` | `14px` (fallback) | Base font size |
-| `--hrefc-title` | `inherit` (fallback) | Title colour |
-| `--hrefc-cta` | `inherit` (fallback) | Call-to-action colour |
+| Variable           | Default (light)              | Controls                         |
+| ------------------ | ---------------------------- | -------------------------------- |
+| `--hrefc-fg`       | `#1a1a1a`                    | Text colour                      |
+| `--hrefc-bg`       | `#fff`                       | Card and arrow background        |
+| `--hrefc-border`   | `rgba(0,0,0,.12)`            | Border colour                    |
+| `--hrefc-radius`   | `12px`                       | Corner radius                    |
+| `--hrefc-shadow`   | `0 8px 30px rgba(0,0,0,.16)` | Drop shadow                      |
+| `--hrefc-desc`     | `rgba(0,0,0,.66)`            | Description colour               |
+| `--hrefc-thumb-bg` | `rgba(0,0,0,.04)`            | Thumbnail placeholder background |
+| `--hrefc-pad`      | `12px 14px` (fallback)       | Inner padding                    |
+| `--hrefc-size`     | `14px` (fallback)            | Base font size                   |
+| `--hrefc-title`    | `inherit` (fallback)         | Title colour                     |
+| `--hrefc-cta`      | `inherit` (fallback)         | Call-to-action colour            |
 
 The last four are not set by the stylesheet; it reads them with the fallback shown. Set them to change the value.
 
@@ -66,19 +66,19 @@ A warmer, rounder card:
 
 For anything the variables do not cover, write CSS against the classes. To change a box property such as padding or width directly, target `.hrefc-card`, the visible box. `.hrefc-popup` only positions and fades.
 
-| Class | Part |
-|---|---|
-| `.hrefc-popup` | Positioning and fade wrapper |
-| `.hrefc-card` | Visible box |
-| `.hrefc-arrow` | Connector arrow |
-| `.hrefc-head` | Favicon and title row |
-| `.hrefc-favicon` | Favicon image |
-| `.hrefc-title` | Title |
-| `.hrefc-desc` | Description |
-| `.hrefc-cta` | Call-to-action footer |
-| `.hrefc-thumb` | Thumbnail image |
+| Class                                                          | Part                                                                               |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `.hrefc-popup`                                                 | Positioning and fade wrapper                                                       |
+| `.hrefc-card`                                                  | Visible box                                                                        |
+| `.hrefc-arrow`                                                 | Connector arrow                                                                    |
+| `.hrefc-head`                                                  | Favicon and title row                                                              |
+| `.hrefc-favicon`                                               | Favicon image                                                                      |
+| `.hrefc-title`                                                 | Title                                                                              |
+| `.hrefc-desc`                                                  | Description                                                                        |
+| `.hrefc-cta`                                                   | Call-to-action footer                                                              |
+| `.hrefc-thumb`                                                 | Thumbnail image                                                                    |
 | `.hrefc-thumb-wide`, `.hrefc-thumb-half`, `.hrefc-thumb-float` | Thumbnail layout by aspect ratio (see [Thumbnails](thumbnails.md#layout-by-shape)) |
-| `.hrefc-thumb-frame` | Wrapper for the iframe fallback |
+| `.hrefc-thumb-frame`                                           | Wrapper for the iframe fallback                                                    |
 
 ```css
 .hrefc-title {
@@ -105,7 +105,7 @@ Set `content.cta` and it renders as `.hrefc-cta` below the description:
 ```
 
 !!! tip
-    To ship your own stylesheet instead of the injected one, set `popup: { injectStyles: false }`, then start from the standalone file: `import 'vexy-hrefc/css'`, or copy `dist/hrefc.css`. The standalone file is built with the default prefix `hrefc`.
+To ship your own stylesheet instead of the injected one, set `popup: { injectStyles: false }`, then start from the standalone file: `import 'vexy-hrefc/css'`, or copy `dist/hrefc.css`. The standalone file is built with the default prefix `hrefc`.
 
 ## Level 3: render()
 
@@ -123,7 +123,7 @@ hrefc({
 ```
 
 !!! warning
-    A returned string is set as `innerHTML`. Escape anything you do not control. There is a worked example in [demo 05](demos/05-custom-render.html).
+A returned string is set as `innerHTML`. Escape anything you do not control. There is a worked example in [demo 05](demos/05-custom-render.html).
 
 ## Dark mode
 

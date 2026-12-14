@@ -13,8 +13,8 @@ With thumbnails on, the extractor also reads the page's image meta tags, and the
 `vexy-hrefc` walks `thumbnail.providers` in order and uses the first provider that returns an image URL. The default chain is:
 
 1. **`ogimage`**: the image already extracted from the page, taken from the first non-empty `og:image`, `og:image:url`, `twitter:image` or `twitter:image:src` meta tag. It costs no extra request to find.
-2. **`mshots`**: a WordPress mShots screenshot, `https://s0.wp.com/mshots/v1/<encoded url>?w=<thumbnail.width>`. No key required.
-3. **`microlink`**: a Microlink screenshot, `https://api.microlink.io/?url=<encoded url>&screenshot=true&embed=screenshot.url`. Uses the keyless free tier.
+1. **`mshots`**: a WordPress mShots screenshot, `https://s0.wp.com/mshots/v1/<encoded url>?w=<thumbnail.width>`. No key required.
+1. **`microlink`**: a Microlink screenshot, `https://api.microlink.io/?url=<encoded url>&screenshot=true&embed=screenshot.url`. Uses the keyless free tier.
 
 The chain picks a URL without loading it. `mshots` and `microlink` always return a URL, so with the default chain a page without an Open Graph image gets an `mshots` screenshot.
 
@@ -56,11 +56,11 @@ The iframe is created with `sandbox="allow-same-origin"` (so the page's scripts 
 
 The image is hidden until it loads. Then its natural aspect ratio (width ÷ height) picks a layout class:
 
-| Ratio | Typical image | Class | Layout |
-|---|---|---|---|
-| 1.25 (5:4) or wider | Screenshots, social cards | `.hrefc-thumb-wide` | Full width, above the title |
-| Between 2:3 and 5:4 | Square-ish images | `.hrefc-thumb-half` | 50% width, floated right |
-| 0.667 (2:3) or narrower | Portraits, posters | `.hrefc-thumb-float` | 33% width, floated right |
+| Ratio                   | Typical image             | Class                | Layout                      |
+| ----------------------- | ------------------------- | -------------------- | --------------------------- |
+| 1.25 (5:4) or wider     | Screenshots, social cards | `.hrefc-thumb-wide`  | Full width, above the title |
+| Between 2:3 and 5:4     | Square-ish images         | `.hrefc-thumb-half`  | 50% width, floated right    |
+| 0.667 (2:3) or narrower | Portraits, posters        | `.hrefc-thumb-float` | 33% width, floated right    |
 
 Text wraps beside floated images. Override any of these classes to change the layout.
 
@@ -101,7 +101,7 @@ hrefc({
 The host and parameter names above are placeholders; use the ones your provider documents. Keys used in browser code are visible to anyone who reads the page source.
 
 !!! note
-    The title and description appear as soon as the HTML is parsed. The image loads after that, and the card re-positions itself once the image size is known.
+The title and description appear as soon as the HTML is parsed. The image loads after that, and the card re-positions itself once the image size is known.
 
 ## Favicons
 

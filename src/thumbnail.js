@@ -3,16 +3,21 @@
 // A provider is: (url, data, opts) => string|null  (an image URL, or null to skip).
 
 const named = {
-  /** Use the og:image / twitter:image we already extracted, if any. */
-  ogimage: (url, data) => (data && data.image) || null,
+	/** Use the og:image / twitter:image we already extracted, if any. */
+	ogimage: (url, data) => (data && data.image) || null,
 
-  /** WordPress mShots — keyless, cached, real screenshot. */
-  mshots: (url, _data, opts) =>
-    'https://s0.wp.com/mshots/v1/' + encodeURIComponent(url) + '?w=' + ((opts && opts.width) || 480),
+	/** WordPress mShots — keyless, cached, real screenshot. */
+	mshots: (url, _data, opts) =>
+		"https://s0.wp.com/mshots/v1/" +
+		encodeURIComponent(url) +
+		"?w=" +
+		((opts && opts.width) || 480),
 
-  /** Microlink screenshot — keyless free tier, returns a direct image URL. */
-  microlink: (url) =>
-    'https://api.microlink.io/?url=' + encodeURIComponent(url) + '&screenshot=true&embed=screenshot.url',
+	/** Microlink screenshot — keyless free tier, returns a direct image URL. */
+	microlink: (url) =>
+		"https://api.microlink.io/?url=" +
+		encodeURIComponent(url) +
+		"&screenshot=true&embed=screenshot.url",
 };
 
 /**
@@ -22,14 +27,14 @@ const named = {
  * @param {object} thumbCfg  the resolved `config.thumbnail`
  */
 export function resolveThumbnail(url, data, thumbCfg) {
-  const providers = (thumbCfg.providers || [])
-    .map((p) => (typeof p === 'function' ? p : named[p]))
-    .filter(Boolean);
-  for (const provider of providers) {
-    const src = provider(url, data, thumbCfg);
-    if (src) return src;
-  }
-  return null;
+	const providers = (thumbCfg.providers || [])
+		.map((p) => (typeof p === "function" ? p : named[p]))
+		.filter(Boolean);
+	for (const provider of providers) {
+		const src = provider(url, data, thumbCfg);
+		if (src) return src;
+	}
+	return null;
 }
 
 /** Built-in thumbnail providers, by name. */

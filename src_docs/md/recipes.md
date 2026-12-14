@@ -7,17 +7,19 @@ Short answers to common setups. Each recipe is a problem and a code block.
 No build step is needed.
 
 1. In Webflow, open **Project Settings → Custom Code → Footer Code**.
-2. Paste:
 
-    ```html
-    <script src="https://cdn.jsdelivr.net/npm/vexy-hrefc/dist/hrefc.global.min.js"></script>
-    <script>
-      Hrefc();
-    </script>
-    ```
+1. Paste:
 
-3. In the Designer, give each link you want previewed the class `hrefc`.
-4. Publish the site.
+   ```html
+   <script src="https://cdn.jsdelivr.net/npm/vexy-hrefc/dist/hrefc.global.min.js"></script>
+   <script>
+     Hrefc();
+   </script>
+   ```
+
+1. In the Designer, give each link you want previewed the class `hrefc`.
+
+1. Publish the site.
 
 Hovering a link with the class `hrefc` now shows a card.
 

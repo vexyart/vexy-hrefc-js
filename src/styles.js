@@ -7,12 +7,15 @@
 // card and the arrow read the same colours.
 
 /** Build the default stylesheet for a given class prefix. */
-export function defaultCss(prefix = 'hrefc', opts = {}) {
-  const p = prefix;
-  const z = opts.zIndex || 9999;
-  const maxW = opts.maxWidth || 360;
-  const font = opts.inheritFont === false ? 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif' : 'inherit';
-  return `
+export function defaultCss(prefix = "hrefc", opts = {}) {
+	const p = prefix;
+	const z = opts.zIndex || 9999;
+	const maxW = opts.maxWidth || 360;
+	const font =
+		opts.inheritFont === false
+			? "system-ui,-apple-system,Segoe UI,Roboto,sans-serif"
+			: "inherit";
+	return `
 .${p}-popup{position:fixed;left:0;top:0;z-index:${z};
   --${p}-bg:#fff;--${p}-fg:#1a1a1a;--${p}-border:rgba(0,0,0,.12);--${p}-radius:12px;
   --${p}-shadow:0 8px 30px rgba(0,0,0,.16);--${p}-desc:rgba(0,0,0,.66);--${p}-thumb-bg:rgba(0,0,0,.04);
@@ -58,11 +61,11 @@ const injectedPrefixes = new Set();
 /** Inject the default stylesheet once per prefix, at the top of <head> so that
  *  any page CSS placed later wins without needing !important. */
 export function injectStyles(doc, prefix, opts) {
-  if (injectedPrefixes.has(prefix)) return;
-  const style = doc.createElement('style');
-  style.setAttribute('data-' + prefix + '-styles', '');
-  style.textContent = defaultCss(prefix, opts);
-  const head = doc.head || doc.documentElement;
-  head.insertBefore(style, head.firstChild);
-  injectedPrefixes.add(prefix);
+	if (injectedPrefixes.has(prefix)) return;
+	const style = doc.createElement("style");
+	style.setAttribute("data-" + prefix + "-styles", "");
+	style.textContent = defaultCss(prefix, opts);
+	const head = doc.head || doc.documentElement;
+	head.insertBefore(style, head.firstChild);
+	injectedPrefixes.add(prefix);
 }

@@ -7,9 +7,9 @@ To build a preview, `vexy-hrefc` must read the target page's HTML. For links on 
 For each link, the fetcher builds an ordered list of attempts:
 
 1. **Native `fetch`**, included only when:
-    - the link is same-origin and `fetch.sameOriginDirect` is `true` (default), or
-    - the link is cross-origin and `fetch.crossOriginStrategy` is `'native-first'`.
-2. **Each proxy in `fetch.proxies`**, in order.
+   - the link is same-origin and `fetch.sameOriginDirect` is `true` (default), or
+   - the link is cross-origin and `fetch.crossOriginStrategy` is `'native-first'`.
+1. **Each proxy in `fetch.proxies`**, in order.
 
 The attempts run one after another. The first one that returns HTML wins. Each attempt gets its own `fetch.timeout` (6500 ms by default); when it expires, the request is aborted through its `AbortSignal` and the next attempt starts. If every attempt fails, the preview stays hidden and `onError` is called.
 
@@ -20,9 +20,9 @@ Native requests are sent with `credentials: 'omit'`, so cookies are not included
 You hover `https://en.wikipedia.org/wiki/Hyperlink` on `https://example.com` with the default configuration:
 
 1. The link is cross-origin and the strategy is `'proxy'`, so no native attempt is made.
-2. The `jina` adapter requests `https://r.jina.ai/https://en.wikipedia.org/wiki/Hyperlink`.
-3. The response HTML is parsed, and the `og:title` and `og:description` become the card text.
-4. The result is cached under the link's absolute URL.
+1. The `jina` adapter requests `https://r.jina.ai/https://en.wikipedia.org/wiki/Hyperlink`.
+1. The response HTML is parsed, and the `og:title` and `og:description` become the card text.
+1. The result is cached under the link's absolute URL.
 
 ## The default proxy
 
@@ -50,11 +50,11 @@ hrefc({
 
 Three proxies are built in. Refer to them by name:
 
-| Name | Request sent |
-|---|---|
-| `'jina'` | `https://r.jina.ai/<url>` with `X-Engine: direct` and `X-Return-Format: html` |
-| `'allorigins'` | `https://api.allorigins.win/raw?url=<encoded url>` |
-| `'corsproxy'` | `https://corsproxy.io/?url=<encoded url>` |
+| Name           | Request sent                                                                  |
+| -------------- | ----------------------------------------------------------------------------- |
+| `'jina'`       | `https://r.jina.ai/<url>` with `X-Engine: direct` and `X-Return-Format: html` |
+| `'allorigins'` | `https://api.allorigins.win/raw?url=<encoded url>`                            |
+| `'corsproxy'`  | `https://corsproxy.io/?url=<encoded url>`                                     |
 
 ```js
 hrefc({
@@ -96,6 +96,6 @@ hrefc({
 ```
 
 !!! warning
-    The built-in proxies are free public services. They can rate-limit, go offline or change behaviour without notice. Keep a fallback in the chain, or put your own reader first.
+The built-in proxies are free public services. They can rate-limit, go offline or change behaviour without notice. Keep a fallback in the chain, or put your own reader first.
 
 <iframe src="../demos/06-proxies.html" style="width:100%;height:460px;border:1px solid #e4e4e8;border-radius:10px;margin:12px 0;" title="Proxies demo"></iframe>

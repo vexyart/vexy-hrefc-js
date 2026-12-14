@@ -10,29 +10,29 @@ How to build the library, run the tests, build this documentation site and relea
 
 ## Repository layout
 
-| Path | Contents |
-|---|---|
-| `src/` | Library source, one ES module per concern, plus `hrefc.d.ts`. |
-| `test/` | Tests for `node --test`. |
-| `scripts/build.mjs` | The esbuild bundling script. |
-| `dist/` | Build output. Not committed. |
-| `src_docs/md/` | This documentation, plus the demo pages and their assets. |
-| `src_docs/mkdocs.yml` | Documentation site configuration. |
-| `docs/` | The generated site that GitHub Pages serves. Do not edit by hand. |
+| Path                  | Contents                                                          |
+| --------------------- | ----------------------------------------------------------------- |
+| `src/`                | Library source, one ES module per concern, plus `hrefc.d.ts`.     |
+| `test/`               | Tests for `node --test`.                                          |
+| `scripts/build.mjs`   | The esbuild bundling script.                                      |
+| `dist/`               | Build output. Not committed.                                      |
+| `src_docs/md/`        | This documentation, plus the demo pages and their assets.         |
+| `src_docs/mkdocs.yml` | Documentation site configuration.                                 |
+| `docs/`               | The generated site that GitHub Pages serves. Do not edit by hand. |
 
 ## Build the library
 
 1. Install the development dependencies (`esbuild`, `linkedom`):
 
-    ```bash
-    npm install
-    ```
+   ```bash
+   npm install
+   ```
 
-2. Run the build:
+1. Run the build:
 
-    ```bash
-    npm run build
-    ```
+   ```bash
+   npm run build
+   ```
 
 `scripts/build.mjs` bundles `src/index.js` with esbuild, targeting ES2019, into:
 
@@ -60,34 +60,34 @@ ProperDocs builds the site from `src_docs/md/` into `docs/` using fly-january 0.
 
 1. Build once, in strict mode:
 
-    ```bash
-    ./build.sh docs
-    ```
+   ```bash
+   ./build.sh docs
+   ```
 
-    or, equivalently, `src_docs/build.sh`.
+   or, equivalently, `src_docs/build.sh`.
 
-2. Or preview with live reload on `http://127.0.0.1:8000`:
+1. Or preview with live reload on `http://127.0.0.1:8000`:
 
-    ```bash
-    src_docs/build.sh serve
-    ```
+   ```bash
+   src_docs/build.sh serve
+   ```
 
 The build replaces the contents of `docs/` and adds `docs/.nojekyll`. Files in `src_docs/md/demos/` and `src_docs/md/assets/` are copied to the site unchanged.
 
 On every push to `main` that changes `src_docs/`, the `Docs` GitHub workflow runs `src_docs/build.sh` and commits the rebuilt `docs/` folder.
 
 !!! tip
-    Run `npm run build` before building the docs when the library has changed, so the demos pick up the new bundle in `src_docs/md/assets/`.
+Run `npm run build` before building the docs when the library has changed, so the demos pick up the new bundle in `src_docs/md/assets/`.
 
 ## Release to npm
 
 `./publish.sh` performs the whole release:
 
 1. Checks that you are logged in to npm (`npm whoami`) and offers `npm login` when run interactively.
-2. Runs `npm install`, `npm test` and `npm run build`.
-3. Runs `uvx gitnextver@latest`, which commits pending changes, tags the next `vX.Y.Z` and pushes.
-4. Writes the new version into `package.json`, commits and pushes that change.
-5. Runs `npm publish --access public`.
+1. Runs `npm install`, `npm test` and `npm run build`.
+1. Runs `uvx gitnextver@latest`, which commits pending changes, tags the next `vX.Y.Z` and pushes.
+1. Writes the new version into `package.json`, commits and pushes that change.
+1. Runs `npm publish --access public`.
 
 If `gitnextver` creates no new tag, the script publishes the version already in `package.json`.
 

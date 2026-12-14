@@ -73,3 +73,9 @@ The original in-page prototype, embedded in the Webflow `/lines` page. A
 Tippy.js tooltip that extracted `og:title` and `og:description` with native
 `fetch`, trimmed the title at the first `|`, and fell back to a hardcoded mock
 table when a request failed. The starting point this release replaces.
+
+## 2026-10-18: documentation plugins
+
+- Use MaterialX search, inherited metadata and a topic index; keep ordered navigation in awesome-nav.
+- The documentation wrapper installs the plugins required by this site.
+- Strict documentation build and rendered output checks passed.

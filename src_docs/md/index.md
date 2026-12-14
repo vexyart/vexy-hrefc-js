@@ -19,11 +19,11 @@ That is a working preview. See it run in the [basic demo](demos/01-basic.html).
 ## What happens when you hover a link
 
 1. You call `Hrefc()` (or `hrefc()` from the ESM build). It finds every link that matches `[data-hrefc], a.hrefc` and attaches pointer and focus listeners.
-2. You hover a link for 120 ms (`hoverDelay`). The library resolves the link's `href` to an absolute URL.
-3. It fetches the target page's HTML. Same-origin links use the browser's `fetch`. Cross-origin links go through the proxy chain, which is `r.jina.ai` by default.
-4. It parses the HTML and extracts a title, a description, and optionally an image and a favicon.
-5. If at least a title, description or image was found, the card is filled and fades in. Otherwise nothing is shown.
-6. The result is cached per URL, so the next hover over the same link shows the card without a network request.
+1. You hover a link for 120 ms (`hoverDelay`). The library resolves the link's `href` to an absolute URL.
+1. It fetches the target page's HTML. Same-origin links use the browser's `fetch`. Cross-origin links go through the proxy chain, which is `r.jina.ai` by default.
+1. It parses the HTML and extracts a title, a description, and optionally an image and a favicon.
+1. If at least a title, description or image was found, the card is filled and fades in. Otherwise nothing is shown.
+1. The result is cached per URL, so the next hover over the same link shows the card without a network request.
 
 [How it works](how-it-works.md) covers each step in detail.
 
@@ -47,4 +47,4 @@ The first version lived inside a Webflow page and used Tippy.js and Popper loade
 - [Examples](examples.md): the live demo pages, simplest first.
 
 !!! note
-    `vexy-hrefc` is a reading aid, not load-bearing infrastructure. When a page will not cooperate, the preview stays out of the way.
+`vexy-hrefc` is a reading aid, not load-bearing infrastructure. When a page will not cooperate, the preview stays out of the way.

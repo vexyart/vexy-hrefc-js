@@ -41,22 +41,13 @@ markdown_extensions:
   - pymdownx.tabbed: {alternate_style: true}
   - pymdownx.tasklist: {custom_checkbox: true}
 plugins:
-  - search
+  - materialx/meta
+  - materialx/tags
+  - awesome-nav
+  - materialx/search
   - fly
 extra:
   fly:
     chrome: none
     hue: indigo
     links: accent
-nav:
-  - Home: index.md
-  - Getting started: getting-started.md
-  - Configuration: configuration.md
-  - Styling: styling.md
-  - Fetching and CORS: fetching-cors.md
-  - Thumbnails: thumbnails.md
-  - How it works: how-it-works.md
-  - API reference: api-reference.md
-  - Recipes: recipes.md
-  - Examples: examples.md
-  - Development: development.md
